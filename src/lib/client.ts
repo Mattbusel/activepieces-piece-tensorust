@@ -1,12 +1,13 @@
 /** Plain-fetch transport for the Tensorust APIs. */
 
-export type Product = 'feed' | 'prices' | 'uas' | 'sbom';
+export type Product = 'feed' | 'prices' | 'uas' | 'sbom' | 'router';
 
 export const BASE_URLS: Record<Product, string> = {
   feed: 'https://feed.tensorust.com',
   prices: 'https://prices.tensorust.com',
   uas: 'https://uas.tensorust.com',
   sbom: 'https://sbom.tensorust.com',
+  router: 'https://router.tensorust.com',
 };
 
 /** Authenticated read-only endpoint per product, used to validate a key. */
@@ -15,6 +16,7 @@ export const KEY_CHECK_PATHS: Record<Product, string> = {
   prices: '/v1/me',
   uas: '/api/v1/me',
   sbom: '/api/me',
+  router: '/v1/usage',
 };
 
 export const CHECKOUT_URLS: Record<Product, string> = {
@@ -22,6 +24,7 @@ export const CHECKOUT_URLS: Record<Product, string> = {
   prices: 'https://prices.tensorust.com/checkout?plan=pro&interval=month&channel=activepieces',
   uas: 'https://uas.tensorust.com/api/checkout?plan=pro&channel=activepieces',
   sbom: 'https://sbom.tensorust.com/api/checkout?product=sbom&plan=pro&channel=activepieces',
+  router: 'https://router.tensorust.com/api/checkout?plan=pro&channel=activepieces',
 };
 
 export class TensorustError extends Error {
@@ -31,7 +34,9 @@ export class TensorustError extends Error {
     const detail =
       body && typeof body === 'object' && typeof (body as { error?: unknown }).error === 'string'
         ? (body as { error: string }).error
-        : typeof body === 'string' && body
+        : body && typeof body === 'object' && typeof (body as { error?: { message?: unknown } }).error?.message === 'string'
+          ? String((body as { error: { message: string } }).error.message)
+          : typeof body === 'string' && body
           ? body.slice(0, 200)
           : `HTTP ${status}`;
     super(`Tensorust API ${status}: ${detail}`);

@@ -8,7 +8,8 @@ export const tensorustAuth = PieceAuth.CustomAuth({
 - Restricted parties: ${CHECKOUT_URLS.feed}
 - LLM prices: ${CHECKOUT_URLS.prices}
 - UAS: ${CHECKOUT_URLS.uas}
-- SBOM Attest: ${CHECKOUT_URLS.sbom}`,
+- SBOM Attest: ${CHECKOUT_URLS.sbom}
+- Spend Router: ${CHECKOUT_URLS.router}`,
   required: true,
   props: {
     feedApiKey: PieceAuth.SecretText({
@@ -31,6 +32,11 @@ export const tensorustAuth = PieceAuth.CustomAuth({
       description: 'Key for SBOM attestation. Receipt verification needs no key.',
       required: false,
     }),
+    routerApiKey: PieceAuth.SecretText({
+      displayName: 'Spend Router API Key',
+      description: 'Key for model routing and grounding checks (starts with trk_). Without it, routing and grounding run as a rate-limited demo.',
+      required: false,
+    }),
   },
   validate: async ({ auth }) => {
     const a = auth as unknown as { props?: Record<string, unknown> } & Record<string, unknown>;
@@ -43,6 +49,7 @@ const PROP_FOR: Record<Product, string> = {
   prices: 'pricesApiKey',
   uas: 'uasApiKey',
   sbom: 'sbomApiKey',
+  router: 'routerApiKey',
 };
 
 /** Checks every key that was filled in against an authenticated read-only endpoint. */

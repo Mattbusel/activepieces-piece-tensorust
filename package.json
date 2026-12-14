@@ -1,6 +1,6 @@
 {
   "name": "@tensorust/piece-tensorust",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Activepieces piece for Tensorust: restricted-party screening, LLM prices and bills, UAS airspace and Remote ID, SBOM attestation.",
   "license": "MIT",
   "author": "Tensorust LLC",

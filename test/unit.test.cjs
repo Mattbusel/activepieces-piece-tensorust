@@ -2,7 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { tensorust, validateKeys } = require('../dist/src/index.js');
 
-const auth = { type: 'CUSTOM_AUTH', props: { feedApiKey: 'k_feed', pricesApiKey: 'k_prices', uasApiKey: 'k_uas', sbomApiKey: 'k_sbom' } };
+const auth = { type: 'CUSTOM_AUTH', props: { feedApiKey: 'k_feed', pricesApiKey: 'k_prices', uasApiKey: 'k_uas', sbomApiKey: 'k_sbom', routerApiKey: 'trk_router' } };
 
 function withFetch(status, body, fn) {
 	const seen = [];
@@ -28,10 +28,13 @@ const cases = [
 	['rid_analyze', { body: { records: [] } }, 'POST', 'https://uas.tensorust.com/api/v1/rid/analyze', 'k_uas', { records: [] }],
 	['sbom_verify', { receipt: { receipt: {} } }, 'POST', 'https://sbom.tensorust.com/api/sbom/verify', 'k_sbom', { receipt: {} }],
 	['sbom_attest', { project: 'acme/api', release: '1.0.0', sbom: { bomFormat: 'CycloneDX' } }, 'POST', 'https://sbom.tensorust.com/api/sbom/attest?project=acme%2Fapi&release=1.0.0', 'k_sbom', { bomFormat: 'CycloneDX' }],
+	['route_model', { prompt: 'What is 2+2?', models: ['openai/gpt-4o', 'openai/gpt-4o-mini'] }, 'POST', 'https://router.tensorust.com/v1/route', 'trk_router', { prompt: 'What is 2+2?', models: ['openai/gpt-4o', 'openai/gpt-4o-mini'] }],
+	['check_grounding', { source: 'Revenue was $5M.', answer: 'Revenue was $7M.' }, 'POST', 'https://router.tensorust.com/v1/grounding', 'trk_router', { source: 'Revenue was $5M.', answer: 'Revenue was $7M.' }],
+	['report_router_usage', { decisionId: 'dec_1', inputTokens: 10, outputTokens: 5 }, 'POST', 'https://router.tensorust.com/v1/usage', 'trk_router', { decision_id: 'dec_1', input_tokens: 10, output_tokens: 5 }],
 ];
 
-test('piece exposes all 11 actions', () => {
-	assert.equal(Object.keys(tensorust.actions()).length, 11);
+test('piece exposes all 14 actions', () => {
+	assert.equal(Object.keys(tensorust.actions()).length, 14);
 });
 
 for (const [name, propsValue, method, url, key, body] of cases) {

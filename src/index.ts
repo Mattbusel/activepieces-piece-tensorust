@@ -5,6 +5,7 @@ import { issueBadge, ownershipExposure, screenBatch, screenBusiness } from './li
 import { computeBill, getPrice, listPriceChanges } from './lib/actions/llm-prices';
 import { airspaceCheck, ridAnalyze } from './lib/actions/uas';
 import { sbomAttest, sbomVerify } from './lib/actions/sbom';
+import { checkGrounding, reportRouterUsage, routeModel } from './lib/actions/router';
 
 export { tensorustAuth, validateKeys, keyFor } from './lib/auth';
 export { tensorustRequest, TensorustError, BASE_URLS, CHECKOUT_URLS } from './lib/client';
@@ -12,7 +13,7 @@ export { tensorustRequest, TensorustError, BASE_URLS, CHECKOUT_URLS } from './li
 export const tensorust = createPiece({
   displayName: 'Tensorust',
   description:
-    'Restricted-party screening, LLM prices and exact bills, UAS airspace and Remote ID analysis, SBOM attestation.',
+    'Restricted-party screening, LLM prices, exact bills and model routing, UAS airspace and Remote ID analysis, SBOM attestation.',
   auth: tensorustAuth,
   minimumSupportedRelease: '0.30.0',
   logoUrl: 'https://raw.githubusercontent.com/Mattbusel/activepieces-piece-tensorust/main/logo.svg',
@@ -30,6 +31,9 @@ export const tensorust = createPiece({
     ridAnalyze,
     sbomVerify,
     sbomAttest,
+    routeModel,
+    checkGrounding,
+    reportRouterUsage,
   ],
   triggers: [],
 });
