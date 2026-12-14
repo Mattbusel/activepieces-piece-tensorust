@@ -20,6 +20,9 @@ Activepieces piece for the Tensorust APIs.
 
 In Activepieces: **Settings → My Pieces → Install Piece**, package name `@tensorust/piece-tensorust`.
 
+Self-hosted, from GitHub (builds on install): `npm install github:Mattbusel/activepieces-piece-tensorust`, or
+build it (`npm ci && npm run build`) and upload the packed archive (`npm pack`) under **Install Piece**.
+
 ## Connection
 
 One connection holds a key per Tensorust API; fill in the ones you use. Saving the connection checks each key against the API.

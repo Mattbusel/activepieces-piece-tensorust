@@ -29,7 +29,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.lib.json",
     "test": "npm run build && node --test test/unit.test.cjs",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "prepare": "npm run build"
   },
   "engines": {
     "node": ">=18"
